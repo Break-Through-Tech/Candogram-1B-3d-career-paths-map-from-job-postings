@@ -45,12 +45,20 @@ function labelSprite(text, color) {
   canvas.width = 704
   canvas.height = 96
   const ctx = canvas.getContext('2d')
-  ctx.font = '600 44px "Plus Jakarta Sans", system-ui, sans-serif'
-  ctx.textBaseline = 'middle'
-  ctx.fillStyle = color
-  ctx.fillText(text, 8, canvas.height / 2)
+  const font = '600 44px "Plus Jakarta Sans", system-ui, sans-serif'
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.font = font
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = color
+    ctx.fillText(text, 8, canvas.height / 2)
+    texture.needsUpdate = true
+  }
+  draw()
+  // Redraw once the web font arrives; the first draw may use the fallback.
+  document.fonts.load(font).then(draw)
   const sprite = new THREE.Sprite(
     new THREE.SpriteMaterial({ map: texture, transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }),
   )

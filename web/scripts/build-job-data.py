@@ -3,6 +3,7 @@
 Seniority level is the map's vertical axis: each of the five levels is its own
 layer, LEVEL_GAP apart, and a job's height within its layer follows its salary
 percentile among jobs of that level (LAYER_THICKNESS), so layers never overlap.
+A job missing either annual salary bound sits in the middle of its layer.
 The horizontal position (x, z) is a 2D UMAP of the Gemini job embeddings in
 data/processed/job_representations.parquet after projecting out the span of the
 level centroids, so it places jobs by field only and a job sits near its
@@ -42,7 +43,7 @@ field_embeddings = embeddings - (embeddings @ level_axes.T) @ level_axes
 plane = umap.UMAP(n_components=2, random_state=42).fit_transform(field_embeddings)
 plane = (plane - plane.mean(axis=0)) / np.abs(plane - plane.mean(axis=0)).max() * SCALE
 
-salary_mid = jobs[["annual_salary_from", "annual_salary_to"]].mean(axis=1)
+salary_mid = jobs[["annual_salary_from", "annual_salary_to"]].mean(axis=1, skipna=False)
 salary_percentile = salary_mid.groupby(jobs["seniority_rank"]).rank(pct=True).fillna(0.5)
 heights = (ranks - MIDDLE_RANK) * LEVEL_GAP + (salary_percentile.to_numpy() - 0.5) * LAYER_THICKNESS
 
