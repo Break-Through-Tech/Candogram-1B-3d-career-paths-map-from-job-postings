@@ -2,7 +2,9 @@
 
 An interactive 3D map of New York City government jobs, built with Candogram, where students can see how roles connect and follow career paths from Student and Entry-Level up to Manager and Executive.
 
-![Career map overview](slides-export/app-screenshots/map-overview.png)
+**🚀 Try the live app: [nyc-career-paths.vercel.app](https://nyc-career-paths.vercel.app/)**
+
+[![Career map overview: click to open the live app](slides-export/app-screenshots/map-overview.png)](https://nyc-career-paths.vercel.app/)
 
 ---
 
@@ -67,7 +69,7 @@ An interactive 3D map of New York City government jobs, built with Candogram, wh
    npm run dev
    ```
 
-   `npm run build` writes a static site to `web/dist/`. See [web/README.md](web/README.md) for details.
+   `npm run build` writes a static site to `web/dist/`. The deployed version is hosted on Vercel at [nyc-career-paths.vercel.app](https://nyc-career-paths.vercel.app/). See [web/README.md](web/README.md) for details.
 
 ---
 
@@ -172,11 +174,11 @@ Against full descriptions, selected passages improved 31 jobs, tied 39 and worse
 
 **Nearby jobs:** ranking "nearby" by embedding similarity instead of map position raised agreement on agency (0.538 → 0.578), category (0.735 → 0.756) and education level (0.434 → 0.476), signals that are not in the embedding text.
 
-**The app:**
+**The app** ([live demo](https://nyc-career-paths.vercel.app/)):
 
 | Path from an entry-level job | Gravity view |
 |---|---|
-| ![Path from an entry-level job](slides-export/app-screenshots/path-entry.png) | ![Gravity view](slides-export/app-screenshots/gravity-view.png) |
+| [![Path from an entry-level job](slides-export/app-screenshots/path-entry.png)](https://nyc-career-paths.vercel.app/) | [![Gravity view](slides-export/app-screenshots/gravity-view.png)](https://nyc-career-paths.vercel.app/) |
 
 ---
 
